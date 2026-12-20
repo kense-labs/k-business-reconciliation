@@ -1,0 +1,8 @@
+{
+  "scope": "银行流水与内部账簿交易对账匹配器，精确配对 (ref_id, amount) 一致记录并报告金额差异数与未匹配笔数。",
+  "domain": "全匹配、金额不一致、缺失流水与空账单共 16 组交易对账验证。",
+  "mutant": [
+    "        if found && bank_amts[j_hit] == led_amts[i] {",
+    "        if found {"
+  ]
+}
