@@ -1,6 +1,6 @@
 # k-business-reconciliation
 
-K1894 · 交易对账 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1894 · 交易对账 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 银行流水与内部账簿交易对账匹配器，精确配对 (ref_id, amount) 一致记录并报告金额差异数与未匹配笔数。
 
@@ -11,7 +11,7 @@ K1894 · 交易对账 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import business_reconciliation;`：
 
 ```sh
-k add kense-labs/k-business-reconciliation --version "^0.1.0"
+k add kense-labs/k-business-reconciliation --version "^0.1.1"
 k lock
 k audit
 ```
