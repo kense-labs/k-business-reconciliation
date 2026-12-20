@@ -1,4 +1,4 @@
-namespace core;
+namespace business_reconciliation_core;
 
 import std;
 

@@ -1,7 +1,7 @@
 namespace business_reconciliation;
 
 import std;
-import .internal.core;
+import .internal.business_reconciliation_core;
 
 struct ReconcileReport {
     ok:         bool = false,
@@ -23,7 +23,7 @@ fn match_entries(led_refs: const i64[:], led_amts: const i64[:], ln: i64, bank_r
     var matched:    i64 = 0;
     var mismatched: i64 = 0;
     for i in 0..ln {
-        let j_hit = core::find_ref(bank_refs, bn, led_refs[i]);
+        let j_hit = business_reconciliation_core::find_ref(bank_refs, bn, led_refs[i]);
         let found = j_hit >= 0;
         if found && bank_amts[j_hit] == led_amts[i] {
             matched += 1;
