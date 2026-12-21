@@ -11,12 +11,12 @@ struct ReconcileReport {
     balanced:   bool = false,
 }
 
-fn reconciliation_diagnostic(rc: i64) -> const u8[:] {
+inline fn reconciliation_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "empty_reconciliation_input";
 }
 
-fn match_entries(led_refs: const i64[:], led_amts: const i64[:], ln: i64, bank_refs: const i64[:], bank_amts: const i64[:], bn: i64) -> ReconcileReport {
+inline fn match_entries(led_refs: const i64[:], led_amts: const i64[:], ln: i64, bank_refs: const i64[:], bank_amts: const i64[:], bn: i64) -> ReconcileReport {
     if ln <= 0 || bn <= 0 || ln > led_refs.len || ln > led_amts.len || bn > bank_refs.len || bn > bank_amts.len {
         return ReconcileReport { ok: false, rc: 1, .. };
     }
@@ -25,6 +25,10 @@ fn match_entries(led_refs: const i64[:], led_amts: const i64[:], ln: i64, bank_r
     for i in 0..ln {
         let j_hit = business_reconciliation_core::find_ref(bank_refs, bn, led_refs[i]);
         let found = j_hit >= 0;
+        if j_hit < 0 || j_hit >= bank_amts.len {
+            mismatched += 1;
+            continue;
+        }
         if found && bank_amts[j_hit] == led_amts[i] {
             matched += 1;
         } else {
